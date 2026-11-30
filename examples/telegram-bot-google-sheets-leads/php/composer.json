@@ -1,0 +1,8 @@
+{
+    "name": "botgate-examples/google-sheets-leads",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo_sqlite": "*",
+        "google/apiclient": "^2.18"
+    }
+}

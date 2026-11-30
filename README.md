@@ -32,6 +32,11 @@
 | [Корзина в Mini App](examples/telegram-mini-app-cart-checkout/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-cart-checkout) | PHP + HTML/JavaScript |
 | [Каталог с листанием](examples/telegram-bot-product-catalog-pagination/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-product-catalog-pagination) | PHP |
 | [Согласование заявок](examples/telegram-bot-request-approval/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-request-approval) | PHP |
+| [Напоминания о записи на Laravel](examples/laravel-telegram-appointment-reminders/) | [Руководство](https://bot-gate.ru/guides/laravel-telegram-appointment-reminders) | PHP / Laravel |
+| [Заявки на вступление](examples/telegram-bot-join-requests/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-join-requests) | PHP |
+| [Заявки в Google Таблицы](examples/telegram-bot-google-sheets-leads/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-google-sheets-leads) | PHP |
+| [Заявки в Битрикс24](examples/telegram-bot-bitrix24-leads/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-bitrix24-leads) | PHP |
+| [Заказы WooCommerce в Telegram](examples/woocommerce-telegram-order-notifications/) | [Руководство](https://bot-gate.ru/guides/woocommerce-telegram-order-notifications) | PHP |
 
 ## Организация
 
