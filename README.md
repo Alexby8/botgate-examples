@@ -37,6 +37,12 @@
 | [Заявки в Google Таблицы](examples/telegram-bot-google-sheets-leads/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-google-sheets-leads) | PHP |
 | [Заявки в Битрикс24](examples/telegram-bot-bitrix24-leads/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-bitrix24-leads) | PHP |
 | [Заказы WooCommerce в Telegram](examples/woocommerce-telegram-order-notifications/) | [Руководство](https://bot-gate.ru/guides/woocommerce-telegram-order-notifications) | PHP |
+| [Голосовые сообщения и расшифровка](examples/telegram-bot-voice-to-text/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-voice-to-text) | PHP |
+| [Рассылка на Laravel](examples/laravel-telegram-broadcast/) | [Руководство](https://bot-gate.ru/guides/laravel-telegram-broadcast) | PHP / Laravel |
+| [Сохранение файлов Telegram](examples/telegram-bot-receive-and-save-files/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-receive-and-save-files) | PHP |
+| [Потоковый ответ ИИ](examples/telegram-bot-ai-streaming-replies/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-ai-streaming-replies) | PHP |
+| [Мини-курс в боте](examples/telegram-bot-mini-course/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-mini-course) | PHP / Laravel |
+| [Несколько ботов в Laravel](examples/laravel-multiple-telegram-bots/) | [Руководство](https://bot-gate.ru/guides/laravel-multiple-telegram-bots) | PHP / Laravel |
 
 ## Организация
 

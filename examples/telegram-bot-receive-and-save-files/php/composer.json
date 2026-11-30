@@ -1,0 +1,9 @@
+{
+    "name": "botgate-examples/receive-and-save-files",
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*",
+        "botgate/sdk": "^1.0",
+        "ext-fileinfo": "*"
+    }
+}
