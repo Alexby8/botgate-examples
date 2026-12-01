@@ -6,7 +6,7 @@ require_once __DIR__.'/knowledge.php';
 /**
  * @param array<string,mixed> $result
  *
- * @param list<array{id:string,title:string,url:string,body:string,keywords:string,score:float}> $hits
+ * @param list<array{id:string,title:string,url:string,body:string,keywords:string,questions?:list<string>,score:float}> $hits
  */
 function supportedAnswer(array $result, array $hits): ?string
 {
@@ -33,14 +33,24 @@ function supportedAnswer(array $result, array $hits): ?string
     return trim($result['answer'])."\n\nИсточники:\n".implode("\n", $links);
 }
 
+function normalizeQuestion(string $question): string
+{
+    $text = str_replace('ё', 'е', mb_strtolower($question, 'UTF-8'));
+    return rtrim(trim((string) preg_replace('/\s+/u', ' ', $text)), ' .?!');
+}
+
 function answerQuestion(string $question, bool $useModel = true): ?string
 {
     $hits = retrieve($question);
     if ($hits === [] || $hits[0]['score'] < 0.6 || ($hits[1]['score'] ?? null) === $hits[0]['score']) {
         return null;
     }
+    $hit = $hits[0];
+    $approved = array_map('normalizeQuestion', $hit['questions'] ?? []);
+    if (!in_array(normalizeQuestion($question), $approved, true)) {
+        return null;
+    }
     if (!$useModel || (getenv('AI_MODEL') === false && getenv('OPENAI_API_KEY') === false)) {
-        $hit = $hits[0];
         return $hit['body']."\n\nИсточник: ".$hit['title'].' — '.$hit['url'];
     }
     $schema = ['type' => 'object','additionalProperties' => false,
@@ -56,7 +66,7 @@ function answerQuestion(string $question, bool $useModel = true): ?string
             .'mode=no_answer, answer="", source_ids=[]. Иначе укажи ID подтверждающих фрагментов.',
         'input' => json_encode(['question' => $question,'sources' => array_map(
             static fn (array $d): array => ['id' => $d['id'],'title' => $d['title'],'body' => $d['body']],
-            $hits
+            [$hit]
         )], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
         'text' => ['format' => ['type' => 'json_schema','name' => 'support_answer','strict' => true,'schema' => $schema]],
     ], ['Authorization: Bearer '.envRequired('OPENAI_API_KEY')]);
@@ -84,5 +94,5 @@ function answerQuestion(string $question, bool $useModel = true): ?string
         }
     }
     $result = json_decode($text, true, 32, JSON_THROW_ON_ERROR);
-    return is_array($result) ? supportedAnswer(objectValue($result), $hits) : null;
+    return is_array($result) ? supportedAnswer(objectValue($result), [$hit]) : null;
 }

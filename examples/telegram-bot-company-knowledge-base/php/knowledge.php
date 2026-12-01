@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @return list<array{id:string,title:string,url:string,body:string,keywords:string}>
+ * @return list<array{id:string,title:string,url:string,body:string,keywords:string,questions?:list<string>}>
  */
 function documents(): array
 {
@@ -23,7 +23,7 @@ function words(string $text): array
 }
 
 /**
- * @return list<array{id:string,title:string,url:string,body:string,keywords:string,score:float}>
+ * @return list<array{id:string,title:string,url:string,body:string,keywords:string,questions?:list<string>,score:float}>
  */
 function retrieve(string $question): array
 {
@@ -33,7 +33,7 @@ function retrieve(string $question): array
     }
     $hits = [];
     foreach (documents() as $doc) {
-        $terms = words($doc['title'].' '.$doc['keywords'].' '.$doc['body']);
+        $terms = words(implode(' ', [$doc['title'], $doc['keywords'], $doc['body'], ...($doc['questions'] ?? [])]));
         $score = count(array_intersect($query, $terms)) / count($query);
         if ($score > 0) {
             $hits[] = $doc + ['score' => $score];

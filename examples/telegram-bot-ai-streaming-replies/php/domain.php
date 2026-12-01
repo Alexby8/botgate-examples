@@ -35,6 +35,13 @@ function handle(PDO $db, array $u): array
     }
     run($db, "UPDATE generations SET state='done' WHERE state='ready' AND EXISTS(SELECT 1 FROM outbox WHERE event_key='final:'||generations.id AND state IN ('sent','failed','unknown'))");
     $text = trim(stringValue($m['text']));
+    if ($text === '/start') {
+        enqueue($db, 'welcome:'.intValue($u['update_id']), 'sendMessage', [
+            'chat_id' => $user,
+            'text' => 'Отправьте вопрос. Ответ появится по частям. Чтобы остановить его, отправьте /cancel.',
+        ]);
+        return [];
+    }
     if ($text === '/cancel') {
         run($db, "UPDATE generations SET cancelled=1 WHERE chat_id=? AND state IN ('queued','running')", [$user]);
         return [];
