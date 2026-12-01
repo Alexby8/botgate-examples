@@ -4,7 +4,7 @@
 
 ## Запуск
 
-PHP 8.3+ с cURL и fileinfo. Сохраните проверенный Telegram Update из своего личного чата как update.json. Структура есть в update.example.json. Укажите TELEGRAM_TEST_USER_ID и абсолютный TELEGRAM_FILES_DIR вне публичного каталога. Для прямого API задайте TELEGRAM_BOT_TOKEN. Для SDK задайте BOTGATE_API_KEY и BOTGATE_BOT_ID.
+PHP 8.3+ с cURL и fileinfo. В личном чате нового тестового бота без webhook отправьте свой PDF. В getUpdates найдите сообщение по подписи и имени файла, запишите один объект из result с его update_id в update.json рядом с save-telegram-file.php. При работающем webhook возьмите входящий объект после проверки секрета. TELEGRAM_TEST_USER_ID — число в message.from.id выбранного сообщения. Структура есть в update.example.json. Укажите TELEGRAM_TEST_USER_ID и абсолютный TELEGRAM_FILES_DIR вне публичного каталога. Для прямого API задайте TELEGRAM_BOT_TOKEN. Для SDK задайте BOTGATE_API_KEY и BOTGATE_BOT_ID.
 
 ```sh
 # Прямой Telegram API

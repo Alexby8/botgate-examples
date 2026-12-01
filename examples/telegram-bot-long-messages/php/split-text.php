@@ -6,9 +6,7 @@ function utf16Length(string $text): int
     return intdiv(strlen(mb_convert_encoding($text, 'UTF-16LE', 'UTF-8')), 2);
 }
 
-/** Принимает обычный UTF-8 текст, не HTML и не Markdown.
- *  @return list<string>
- */
+/** @return list<string> */
 function splitTelegramText(string $text, int $limit = 3000): array
 {
     if ($limit < 1 || $limit > 3000 || !mb_check_encoding($text, 'UTF-8')) {
@@ -17,50 +15,53 @@ function splitTelegramText(string $text, int $limit = 3000): array
     if (!preg_match('/\S/u', $text)) {
         throw new InvalidArgumentException('Пустой текст');
     }
-    $paragraphs = preg_split('/(\R\R+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
-    if ($paragraphs === false) {
-        throw new RuntimeException('Не удалось разобрать абзацы');
+    if (utf16Length($text) <= $limit) {
+        return [$text];
     }
-    $parts = [];
-    $current = '';
-    $used = 0;
-    foreach ($paragraphs as $paragraph) {
-        $size = utf16Length($paragraph);
-        // Абзац, который целиком помещается в сообщение, не разрываем.
-        if ($size <= $limit) {
-            if ($used + $size > $limit) {
-                $parts[] = $current;
-                $current = '';
-                $used = 0;
-            }
-            $current .= $paragraph;
-            $used += $size;
+    if (preg_match_all('/\X/u', $text, $matches) === false) {
+        throw new RuntimeException('Не удалось разобрать Unicode');
+    }
+    $clusters = $matches[0];
+    $offset = [0];
+    $paragraphEnd = [0];
+    $previousBreak = false;
+    foreach ($clusters as $i => $cluster) {
+        $size = utf16Length($cluster);
+        if ($size > $limit) {
+            throw new LengthException('Один составной символ превышает лимит');
+        }
+        $offset[] = $offset[$i] + $size;
+        $lineBreak = preg_match('/^\R$/uD', $cluster) === 1;
+        $paragraphEnd[] = $previousBreak && $lineBreak ? $i + 1 : $paragraphEnd[$i];
+        $previousBreak = $lineBreak;
+    }
+
+    // Строим границы с конца. next[i] существует, если весь остаток с i
+    // можно отправить непустыми частями, сохранив даже крайние пробелы.
+    $end = count($clusters);
+    $next = [$end => $end];
+    $furthest = $end;
+    $firstText = $end;
+    for ($i = $end - 1; $i >= 0; --$i) {
+        if (preg_match('/\S/u', $clusters[$i])) {
+            $firstText = $i;
+        }
+        while ($furthest > $i && ($offset[$furthest] - $offset[$i] > $limit || !isset($next[$furthest]))) {
+            --$furthest;
+        }
+        if ($furthest <= $firstText) {
             continue;
         }
-        if (preg_match_all('/\X/u', $paragraph, $matches) === false) {
-            throw new RuntimeException('Не удалось разобрать Unicode');
-        }
-        foreach ($matches[0] as $cluster) {
-            $units = utf16Length($cluster);
-            if ($units > $limit) {
-                throw new LengthException('Один составной символ превышает лимит');
-            }
-            if ($used + $units > $limit) {
-                $parts[] = $current;
-                $current = '';
-                $used = 0;
-            }
-            $current .= $cluster;
-            $used += $units;
-        }
+        $paragraph = $paragraphEnd[$furthest];
+        $next[$i] = $furthest < $end && $paragraph > $firstText && isset($next[$paragraph])
+            ? $paragraph : $furthest;
     }
-    if ($current !== '') {
-        $parts[] = $current;
+    if (!isset($next[0])) {
+        throw new LengthException('Разделители не помещаются рядом с текстом при заданном лимите');
     }
-    foreach ($parts as $part) {
-        if (!preg_match('/\S/u', $part)) {
-            throw new InvalidArgumentException('Получилась часть только из пробелов: очистите исходный текст');
-        }
+    $parts = [];
+    for ($i = 0; $i < $end; $i = $next[$i]) {
+        $parts[] = implode('', array_slice($clusters, $i, $next[$i] - $i));
     }
     return $parts;
 }

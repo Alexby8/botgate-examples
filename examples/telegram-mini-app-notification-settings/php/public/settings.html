@@ -49,9 +49,9 @@ async function load() {
 el('form').onsubmit = async event => {
   event.preventDefault(); el('fields').disabled = true;
   try {
-    await api({action:'save', orders:el('orders').checked, offers:el('offers').checked,
+    const saved = await api({action:'save', orders:el('orders').checked, offers:el('offers').checked,
       quiet:el('quiet').checked, timezone:el('timezone').value, start:el('start').value, end:el('end').value});
-    el('status').textContent = 'Настройки сохранены. Разрешение писать запрашивается отдельно.';
+    el('status').textContent = 'Настройки сохранены. Ваш ID: ' + saved.user_id + '. Разрешение писать запрашивается отдельно.';
   } catch (error) {el('status').textContent = error.message;}
   finally {el('fields').disabled = false;}
 };

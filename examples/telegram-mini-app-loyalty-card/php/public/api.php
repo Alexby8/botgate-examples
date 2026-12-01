@@ -30,7 +30,7 @@ try {
         if ($data !== []) {
             requestPoints($db, $user, stringValue($data['order'] ?? ''), intValue($data['points'] ?? -1), time());
         }
-        return card($db, $user, time());
+        return ['user_id' => $user] + card($db, $user, time());
     });
     echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
 } catch (DomainException|InvalidArgumentException|JsonException $e) {
