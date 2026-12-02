@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/write-lead.php';
+
 function saveLead(PDO $db, string $id, string $name, string $subject, int $now): void
 {
     if (!preg_match('/^[a-zA-Z0-9_-]{3,56}$/D', $id) || trim($name) === '' || trim($subject) === ''
@@ -9,12 +11,7 @@ function saveLead(PDO $db, string $id, string $name, string $subject, int $now):
         throw new InvalidArgumentException('Check request ID, name and subject');
     }
     atomic($db, function () use ($db, $id, $name, $subject, $now): void {
-        sql($db, 'INSERT INTO leads VALUES(?,?,?,?) ON CONFLICT(request_id) DO NOTHING', [$id,$name,$subject,gmdate('c',$now)]);
-        $lead = row(sql($db, 'SELECT name, subject FROM leads WHERE request_id=?', [$id]));
-        if ($lead === null || $lead['name'] !== $name || $lead['subject'] !== $subject) {
-            throw new DomainException('Request ID already belongs to different data');
-        }
-        sql($db, 'INSERT INTO exports(request_id) VALUES(?) ON CONFLICT(request_id) DO NOTHING', [$id]);
+        writeLeadAndExport($db, $id, $name, $subject, $now);
     });
 }
 

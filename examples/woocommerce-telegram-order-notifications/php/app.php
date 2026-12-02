@@ -21,7 +21,12 @@ function enqueueOrder(PDO $db, array $order, string $deliveryId, int $now): bool
         throw new InvalidArgumentException('Invalid order data');
     }
 
-    $message = "Создан заказ №$id\nСтатус: $state\nСумма: $total $currency";
+    $number = $order['number'] ?? null;
+    $label = is_string($number) ? trim($number) : '';
+    if ($label === '' || mb_strlen($label) > 100 || preg_match('/[\p{C}\p{Zl}\p{Zp}]/u', $label)) {
+        $label = (string) $id;
+    }
+    $message = "Создан заказ №$label\nСтатус: $state\nСумма: $total $currency";
     $items = $order['line_items'] ?? [];
     if (is_array($items)) {
         foreach (array_slice($items,0,3) as $entry) {
