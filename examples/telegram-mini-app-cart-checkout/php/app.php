@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/promos.php';
+
 final class Conflict extends DomainException
 {
 }
@@ -35,6 +37,7 @@ function state(PDO $db, int $user): array
         'revision' => revision($db, $user),
         'cart' => items($db, $user),
         'products' => rows(sql($db, 'SELECT * FROM products ORDER BY id')),
+        'promos_enabled' => sql($db, "SELECT 1 FROM sqlite_master WHERE type='table' AND name='promos'")->fetchColumn() !== false,
     ];
 }
 
@@ -79,10 +82,10 @@ function snapshot(PDO $db, int $user): array
 }
 
 /** @return array<string, mixed> */
-function preview(PDO $db, int $user, int $expected, int $now): array
+function preview(PDO $db, int $user, int $expected, int $now, string $code = ''): array
 {
     checkRevision($db, $user, $expected);
-    $snapshot = snapshot($db, $user);
+    $snapshot = priceWithPromo($db, snapshot($db, $user), $code, $now);
     $key = bin2hex(random_bytes(16));
     sql($db, 'INSERT INTO quotes(id,user_id,revision,payload,expires_at) VALUES(?,?,?,?,?)',
         [$key,$user,$expected,json_encode($snapshot, JSON_THROW_ON_ERROR),$now+300]);
@@ -105,7 +108,9 @@ function place(PDO $db, int $user, string $quoteId, string $operation, int $now)
         throw new Conflict('Расчёт устарел. Получите новый и подтвердите сумму.');
     }
     checkRevision($db, $user, (int) $quote['revision']);
-    $snapshot = snapshot($db, $user);
+    $previous = json_decode((string) $quote['payload'], true, flags: JSON_THROW_ON_ERROR);
+    $code = $previous['promo'] ?? '';
+    $snapshot = priceWithPromo($db, snapshot($db, $user), $code, $now);
     $payload = json_encode($snapshot, JSON_THROW_ON_ERROR);
     if ($payload !== $quote['payload']) {
         throw new Conflict('Цена или состав заказа изменились. Подтвердите новый расчёт.');
@@ -114,6 +119,10 @@ function place(PDO $db, int $user, string $quoteId, string $operation, int $now)
     sql($db, 'INSERT INTO orders(user_id,quote_id,operation_key,total_minor,payload,created_at) VALUES(?,?,?,?,?,?)',
         [$user,$quoteId,$operation,$snapshot['total'],$payload,$now]);
     $orderId = (int) $db->lastInsertId();
+    if ($code !== '') {
+        sql($db, 'UPDATE promos SET remaining=remaining-1 WHERE code=?', [$code]);
+        sql($db, 'INSERT INTO promo_uses(order_id,code) VALUES(?,?)', [$orderId, $code]);
+    }
     foreach ($snapshot['items'] as $line) {
         $changed = sql($db, 'UPDATE products SET stock=stock-? WHERE id=? AND stock>=?',
             [$line['quantity'],$line['id'],$line['quantity']])->rowCount();

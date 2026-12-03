@@ -33,12 +33,20 @@ try {
             }
             return place($db,$user,$quote,$op,time());
         }
+        if ($action === 'cancelPromo' && is_int($body['order'] ?? null)) {
+            cancelPromoOrder($db, $user, $body['order']);
+            return ['cancelled' => true];
+        }
         $expected = $body['revision'] ?? null;
         if (!is_int($expected) || $expected < 0) {
             throw new InvalidArgumentException('Отсутствует версия корзины.');
         }
         if ($action === 'preview') {
-            return preview($db,$user,$expected,time());
+            $code = $body['code'] ?? '';
+            if (!is_string($code) || strlen($code) > 40) {
+                throw new InvalidArgumentException('Проверьте промокод.');
+            }
+            return preview($db,$user,$expected,time(),strtoupper(trim($code)));
         }
         $product = $body['product'] ?? null;
         $quantity = $body['quantity'] ?? null;

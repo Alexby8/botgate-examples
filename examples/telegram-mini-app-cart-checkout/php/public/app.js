@@ -21,6 +21,8 @@ async function api(body) {
 
 function render() {
   if (!state) return;
+  el('promoField').hidden = !state.promos_enabled;
+  el('promo').disabled = working || !!pending;
   const controls = state.products.map(product => {
     const quantity = state.cart.find(item => item.id === product.id)?.quantity || 0;
     const line = document.createElement('div');
@@ -51,6 +53,7 @@ function refreshControls() {
   el('preview').hidden = !quote || !!pending;
   el('preview').textContent = quote ? 'Расчёт: ' + quote.items.map(item =>
     item.name + ' × ' + item.quantity + ' по ' + money(item.price_minor)).join(', ') + '. К оформлению ' + money(quote.total) : '';
+  if (quote?.saved) el('preview').textContent += ' · Скидка ' + money(quote.saved);
   el('place').hidden = !quote || !!pending;
   el('place').disabled = working;
   el('place').textContent = quote ? 'Оформить за ' + money(quote.total) : 'Оформить';
@@ -85,6 +88,15 @@ async function interact(action) {
 
 async function checkOrder() {
   const order = await api({action: 'place', ...pending});
+  if (pending.hasPromo) {
+    el('cancelPromo').hidden = false;
+    el('cancelPromo').onclick = () => interact(async () => {
+      await api({action: 'cancelPromo', order: order.order_id});
+      el('cancelPromo').hidden = true;
+      el('status').textContent = 'Заказ №' + order.order_id + ' отменён';
+      state = await api();
+    });
+  }
   localStorage.removeItem(pendingKey);
   pending = null;
   quote = null;
@@ -93,15 +105,16 @@ async function checkOrder() {
 }
 
 el('calculate').onclick = () => interact(async () => {
-  quote = await api({action: 'preview', revision: state.revision});
+  quote = await api({action: 'preview', revision: state.revision, code: el('promo').value});
 });
 el('place').onclick = () => interact(async () => {
-  const operation = {quote: quote.quote, operation: crypto.randomUUID()};
+  const operation = {quote: quote.quote, operation: crypto.randomUUID(), hasPromo: !!quote.promo};
   localStorage.setItem(pendingKey, JSON.stringify(operation));
   pending = operation;
   await checkOrder();
 });
 el('retry').onclick = () => interact(checkOrder);
+el('promo').oninput = () => { quote = null; refreshControls(); };
 telegram?.ready();
 try {
   pending = JSON.parse(localStorage.getItem(pendingKey) || 'null');

@@ -5,6 +5,9 @@
 
 | Пример | Статья | Языки |
 | --- | --- | --- |
+| [Промокоды в корзине чайной](examples/telegram-mini-app-promo-codes/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-promo-codes) | PHP + JavaScript |
+| [Совместный заказ обеда](examples/telegram-mini-app-group-order/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-group-order) | PHP + JavaScript |
+| [Расходы по чекам](examples/telegram-bot-receipt-expenses-ocr/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-receipt-expenses-ocr) | PHP |
 | [Выгрузка и удаление данных пользователя](examples/telegram-bot-export-delete-user-data/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-export-delete-user-data) | PHP |
 | [Калькулятор стоимости услуг в Mini App](examples/telegram-mini-app-service-calculator/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-service-calculator) | PHP + HTML/JavaScript |
 | [Каталог бота из Google Таблиц](examples/telegram-bot-google-sheets-catalog/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-google-sheets-catalog) | PHP |
