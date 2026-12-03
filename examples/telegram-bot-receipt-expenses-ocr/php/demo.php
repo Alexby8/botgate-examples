@@ -40,7 +40,7 @@ while (true) {
     $action = trim($input);
     try {
         if ($action === 'отчёт') {
-            $rows = report($db, $owner);
+            $rows = expenseReport($db, $owner);
             echo 'Записей: '.count($rows)."\n";
             foreach ($rows as $item) {
                 echo $item['day'].' · '.CATEGORIES[$item['category']].' · '.rubles((int) $item['kopecks'])."\n";

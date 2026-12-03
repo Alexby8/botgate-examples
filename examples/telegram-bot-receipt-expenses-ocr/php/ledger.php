@@ -93,7 +93,7 @@ function correct(PDO $db, int $owner, int $id, int $revision, string $amount, st
         [$kopecks,$parsed->format('Y-m-d'),$owner,$id,$revision]);
 }
 
-function report(PDO $db, int $owner): array
+function expenseReport(PDO $db, int $owner): array
 {
     return statement($db, "SELECT day,category,kopecks FROM receipts
         WHERE owner=? AND status='confirmed' ORDER BY day,id", [$owner])->fetchAll(PDO::FETCH_ASSOC);
