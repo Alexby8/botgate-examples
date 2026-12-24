@@ -5,6 +5,9 @@
 
 | Пример | Статья | Языки |
 | --- | --- | --- |
+| [Заявки из форм Tilda](examples/tilda-form-telegram/) | [Руководство](https://bot-gate.ru/guides/tilda-form-telegram) | PHP |
+| [Отзывы и вопросы покупателей Wildberries](examples/wildberries-reviews-questions-telegram/) | [Руководство](https://bot-gate.ru/guides/wildberries-reviews-questions-telegram) | PHP |
+| [Задачи с фотографиями в Яндекс Трекере](examples/telegram-yandex-tracker-tasks/) | [Руководство](https://bot-gate.ru/guides/telegram-yandex-tracker-tasks) | PHP |
 | [Промокоды в корзине чайной](examples/telegram-mini-app-promo-codes/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-promo-codes) | PHP + JavaScript |
 | [Совместный заказ обеда](examples/telegram-mini-app-group-order/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-group-order) | PHP + JavaScript |
 | [Расходы по чекам](examples/telegram-bot-receipt-expenses-ocr/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-receipt-expenses-ocr) | PHP |
