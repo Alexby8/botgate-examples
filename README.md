@@ -8,6 +8,12 @@
 | [Заявки из форм Tilda](examples/tilda-form-telegram/) | [Руководство](https://bot-gate.ru/guides/tilda-form-telegram) | PHP |
 | [Отзывы и вопросы покупателей Wildberries](examples/wildberries-reviews-questions-telegram/) | [Руководство](https://bot-gate.ru/guides/wildberries-reviews-questions-telegram) | PHP |
 | [Задачи с фотографиями в Яндекс Трекере](examples/telegram-yandex-tracker-tasks/) | [Руководство](https://bot-gate.ru/guides/telegram-yandex-tracker-tasks) | PHP |
+| [Локальный Bot API Server и большие документы](examples/telegram-local-bot-api-server/) | [Руководство](https://bot-gate.ru/guides/telegram-local-bot-api-server) | PHP + systemd |
+| [Подключение управляемого бота](examples/telegram-managed-bots/) | [Руководство](https://bot-gate.ru/guides/telegram-managed-bots) | PHP |
+| [Скорость открытия Mini App](examples/telegram-mini-app-loading-speed/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-loading-speed) | PHP + JavaScript |
+| [Защита webhook и очередь отчётов](examples/telegram-bot-webhook-security/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-webhook-security) | PHP |
+| [Смена этапа сделки amoCRM](examples/amocrm-deal-stage-telegram/) | [Руководство](https://bot-gate.ru/guides/amocrm-deal-stage-telegram) | PHP |
+| [Восстановление ссылки на заметку Notion](examples/telegram-bot-notion-notes/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-notion-notes) | PHP |
 | [Промокоды в корзине чайной](examples/telegram-mini-app-promo-codes/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-promo-codes) | PHP + JavaScript |
 | [Совместный заказ обеда](examples/telegram-mini-app-group-order/) | [Руководство](https://bot-gate.ru/guides/telegram-mini-app-group-order) | PHP + JavaScript |
 | [Расходы по чекам](examples/telegram-bot-receipt-expenses-ocr/) | [Руководство](https://bot-gate.ru/guides/telegram-bot-receipt-expenses-ocr) | PHP |

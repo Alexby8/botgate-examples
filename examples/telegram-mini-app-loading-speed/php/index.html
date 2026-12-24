@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Время открытия товара</title>
+  <style>
+    body { font: 18px/1.5 system-ui; margin: 2rem auto; max-width: 32rem; padding: 1rem; }
+    button { font: inherit; padding: .6rem 1rem; margin-bottom: .5rem; }
+    #timings { font-variant-numeric: tabular-nums; }
+  </style>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Загружаем товар…</h1>
+    <button id="add" disabled>Добавить</button>
+    <button id="reviews" disabled>Отзывы</button>
+    <p id="status" role="status"></p>
+    <p id="rating" aria-live="polite"></p>
+    <button id="choose">Выбрать пункт выдачи</button>
+    <div id="map" aria-live="polite"></div>
+    <p id="timings"></p>
+  </main>
+</body>
+</html>
